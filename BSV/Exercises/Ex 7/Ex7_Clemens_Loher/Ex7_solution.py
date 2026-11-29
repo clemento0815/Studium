@@ -68,7 +68,7 @@ print(f"  Same data as the first time? {np.all(data == data_again)}\n")
 
 # %% 3 Compare two groups
 # Assumption: the file contains two columns, one per group
-in_file = "data_to_compare.txt"
+in_file = "Assignment_stats/data_to_compare.csv"
 values = np.loadtxt(in_file)
 group1 = values[:, 0]
 group2 = values[:, 1]
