@@ -1,0 +1,394 @@
+{
+ "app": "ToolboxBME",
+ "version": 1,
+ "title": "Model of the flexor muscles around the elbow joint.",
+ "description": "Consideration of the biceps (BB), brachialis (BR), and brachioradialis (BD) during flexion at the elbow joint. Resolution of the undefined problem.",
+ "params": [
+  {
+   "name": "H",
+   "value": "1.75",
+   "desc": "body height"
+  },
+  {
+   "name": "M",
+   "value": "75",
+   "desc": "body mass"
+  },
+  {
+   "name": "g",
+   "value": "9.81",
+   "desc": "gravitational acceleration"
+  },
+  {
+   "name": "m_0",
+   "value": "5",
+   "desc": "mass of barbell"
+  },
+  {
+   "name": "l_u",
+   "value": "0.186*H",
+   "desc": "length of upperarm: shoulder (glenohumeral) → elbow (Winter: 0.186 H)"
+  },
+  {
+   "name": "l_su",
+   "value": "0.436*l_u",
+   "desc": "CoM distance of upperarm from S (Winter: 0.436 × length)"
+  },
+  {
+   "name": "m_u",
+   "value": "0.028*M",
+   "desc": "mass of upperarm (Winter: 0.028 M)"
+  },
+  {
+   "name": "l_f",
+   "value": "0.146*H",
+   "desc": "length of forearm: elbow → wrist (Winter: 0.146 H)"
+  },
+  {
+   "name": "l_sf",
+   "value": "0.43*l_f",
+   "desc": "CoM distance of forearm from E (Winter: 0.43 × length)"
+  },
+  {
+   "name": "m_f",
+   "value": "0.016*M",
+   "desc": "mass of forearm (Winter: 0.016 M)"
+  },
+  {
+   "name": "l_h",
+   "value": "0.108*H",
+   "desc": "length of hand: wrist → knuckle II (Winter) / 3rd metacarpale (de Leva) (Winter: 0.108 H)"
+  },
+  {
+   "name": "l_sh",
+   "value": "0.506*l_h",
+   "desc": "CoM distance of hand from W (Winter: 0.506 × length)"
+  },
+  {
+   "name": "m_h",
+   "value": "0.006*M",
+   "desc": "mass of hand (Winter: 0.006 M)"
+  },
+  {
+   "name": "l_Bo",
+   "value": "0.04",
+   "desc": ""
+  },
+  {
+   "name": "l_Bi",
+   "value": "0.06",
+   "desc": ""
+  },
+  {
+   "name": "l_Bi_offs",
+   "value": "0.02",
+   "desc": ""
+  },
+  {
+   "name": "PCSA_BB",
+   "value": "8.2e-4",
+   "desc": "PCSA of BB = Biceps brachii (both heads) (Saul et al. 2012, Table 19.2: 8.2 ± 3.4 cm²)"
+  },
+  {
+   "name": "l_BR_o",
+   "value": "0.05",
+   "desc": "origin brachialis"
+  },
+  {
+   "name": "l_BR_i",
+   "value": "0.035",
+   "desc": "insertion brachialis"
+  },
+  {
+   "name": "PCSA_BR",
+   "value": "14.4e-4",
+   "desc": "PCSA of BR1 = Brachialis (Saul et al. 2012, Table 19.2: 14.4 ± 5.9 cm²)"
+  },
+  {
+   "name": "r_Tu",
+   "value": "0.322*l_u",
+   "desc": "radius of gyration of upperarm about its CoM (Winter: 0.322 × length)"
+  },
+  {
+   "name": "r_Tf",
+   "value": "0.303*l_f",
+   "desc": "radius of gyration of forearm about its CoM (Winter: 0.303 × length)"
+  },
+  {
+   "name": "r_Th",
+   "value": "0.297*l_h",
+   "desc": "radius of gyration of hand about its CoM (Winter: 0.297 × length)"
+  },
+  {
+   "name": "PCSA_BD",
+   "value": "3.9e-4",
+   "desc": "PCSA of BD = Brachioradialis (Saul et al. 2012, Table 19.2: 3.9 ± 1.8 cm²)"
+  },
+  {
+   "name": "l_BD_i",
+   "value": "0.8*l_f",
+   "desc": "insertion brachio radialis (along)"
+  },
+  {
+   "name": "l_BD_i_offset",
+   "value": "0.01",
+   "desc": "insertion brachio radialis offset (across)"
+  },
+  {
+   "name": "PCSA_TR",
+   "value": "40e-4",
+   "desc": "PCSA of TR = Triceps brachii (all three heads) (Saul et al. 2012, Table 19.2: 40.0 ± 15.4 cm²)"
+  }
+ ],
+ "posture": [
+  {
+   "name": "phi_E",
+   "value": "35.6",
+   "min": "15",
+   "max": "135",
+   "course": "updown",
+   "vel": "54.2",
+   "acc": "65.8"
+  }
+ ],
+ "settings": {
+  "frame": "isb",
+  "angles": "anatomical",
+  "g": "g",
+  "BW": "M*g",
+  "weights": true,
+  "redundancy": "sq_pos",
+  "dynamics": "J",
+  "smooth": "auto",
+  "smooth_tol": "1"
+ },
+ "segments": [
+  {
+   "name": "upperarm",
+   "joint": "S",
+   "parent": "",
+   "angle": "-90",
+   "flexion": "1",
+   "length": "l_u",
+   "mass": "m_u",
+   "l_com": "l_su",
+   "drive": "auto",
+   "weight": true,
+   "x": "0",
+   "y": "0",
+   "anthro": {
+    "table": "winter",
+    "type": "upperarm"
+   },
+   "outline": "upperarm",
+   "rho": "r_Tu"
+  },
+  {
+   "name": "forearm",
+   "joint": "E",
+   "parent": "upperarm",
+   "angle": "phi_E",
+   "flexion": "1",
+   "length": "l_f",
+   "mass": "m_f",
+   "l_com": "l_sf",
+   "drive": "auto",
+   "weight": true,
+   "anthro": {
+    "table": "winter",
+    "type": "forearm"
+   },
+   "outline": "forearm",
+   "rho": "r_Tf"
+  },
+  {
+   "name": "hand",
+   "joint": "W",
+   "parent": "forearm",
+   "angle": "0",
+   "flexion": "1",
+   "length": "l_h",
+   "mass": "m_h",
+   "l_com": "l_sh",
+   "drive": "auto",
+   "weight": true,
+   "anthro": {
+    "table": "winter",
+    "type": "hand"
+   },
+   "outline": "hand",
+   "rho": "r_Th"
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "P_BB_o",
+   "segment": "upperarm",
+   "xi": "0",
+   "eta": "l_Bo"
+  },
+  {
+   "name": "P_BB_i",
+   "segment": "forearm",
+   "xi": "l_Bi",
+   "eta": "l_Bi_offs"
+  },
+  {
+   "name": "P_BR_o",
+   "segment": "upperarm",
+   "xi": "l_BR_o",
+   "eta": "0"
+  },
+  {
+   "name": "P_BR_i",
+   "segment": "forearm",
+   "xi": "l_BR_i",
+   "eta": "0"
+  },
+  {
+   "name": "P_BD_o",
+   "segment": "upperarm",
+   "xi": "0.266",
+   "eta": "0"
+  },
+  {
+   "name": "P_BD_i",
+   "segment": "forearm",
+   "xi": "l_BD_i",
+   "eta": "l_BD_i_offset"
+  },
+  {
+   "name": "Ppulley",
+   "segment": "",
+   "xi": "0",
+   "eta": "0",
+   "x": "0.5",
+   "y": "-1"
+  },
+  {
+   "name": "P_TR_orig",
+   "segment": "upperarm",
+   "xi": "0",
+   "eta": "-0.05",
+   "x": "-0.063",
+   "y": "0"
+  },
+  {
+   "name": "P_TR_ins",
+   "segment": "forearm",
+   "xi": "-0.03",
+   "eta": "-0.02",
+   "x": "-0.032",
+   "y": "-0.334"
+  }
+ ],
+ "muscles": [
+  {
+   "name": "BB",
+   "mode": "landmarks",
+   "origin": "P_BB_o",
+   "insertion": "P_BB_i",
+   "active": true,
+   "pcsa": "PCSA_BB",
+   "desc": "biceps brachii",
+   "anthro": {
+    "type": "biceps"
+   }
+  },
+  {
+   "name": "BR",
+   "mode": "landmarks",
+   "origin": "P_BR_o",
+   "insertion": "P_BR_i",
+   "active": true,
+   "pcsa": "PCSA_BR",
+   "anthro": {
+    "type": "brachialis"
+   },
+   "desc": "Brachialis"
+  },
+  {
+   "name": "BD",
+   "mode": "landmarks",
+   "origin": "P_BD_o",
+   "insertion": "P_BD_i",
+   "active": true,
+   "pcsa": "PCSA_BD",
+   "anthro": {
+    "type": "brachioradialis"
+   },
+   "desc": "brachioradialis"
+  },
+  {
+   "name": "TR",
+   "mode": "landmarks",
+   "origin": "P_TR_orig",
+   "insertion": "P_TR_ins",
+   "active": true,
+   "pcsa": "PCSA_TR",
+   "desc": "triceps",
+   "anthro": {
+    "type": "triceps"
+   }
+  }
+ ],
+ "loads": [
+  {
+   "name": "F_0",
+   "Fx": "0",
+   "Fy": "F_1",
+   "segment": "hand",
+   "at": "",
+   "xi": "l_sh",
+   "eta": "0",
+   "kind": "mass",
+   "mass": "m_0",
+   "mode": "guided",
+   "dir": "landmark",
+   "angle": "-90",
+   "k": "1",
+   "toward": "Ppulley"
+  }
+ ],
+ "motion": {
+  "T": "6",
+  "loop": true,
+  "tfrac": true
+ },
+ "i18n": {
+  "de": {
+   "title": "Modell der Beugermuskulatur um das Ellbogengelenk.",
+   "description": "Berücksichtigen von biceps (BB), brachialis (BR) und brachio radialis (BD) bei der Flexion um das Ellbogengelenk. Lösen des unbestimmten Problems."
+  }
+ },
+ "view": {
+  "collapsed": [
+   "posture|phi_1|open",
+   "posture|phi_E|open",
+   "tab-muscles|Muscle BD|crosses E; effective moment arms r (signed, counter-clockwise positive; expressions: Muscle geometry tab)|0",
+   "tab-muscles|Joint E: equal stress|every active muscle of this joint carries F_M = σ_E PCSA_M|0",
+   "|Joint S: contact force|on upperarm|0",
+   "|Joint E: contact force|on forearm|0",
+   "|Joint W: contact force|on hand|0",
+   "|Joint S: net joint force (no muscle crosses it)|on upperarm|0",
+   "|Joint W: net joint force (no muscle crosses it)|on hand|0",
+   "tab-muscles|Muscle BR|crosses E; effective moment arms r (signed, counter-clockwise positive; expressions: Muscle geometry tab)|0",
+   "tab-muscles|Muscle BB|crosses E; effective moment arms r (signed, counter-clockwise positive; expressions: Muscle geometry tab)|0",
+   "group|posture-vars",
+   "group|posture-ik",
+   "group|settings-output"
+  ],
+  "plots": {
+   "phi_E|JS": false,
+   "phi_E|JW": false,
+   "t|pv:phi_E": true,
+   "t|JE": false,
+   "t|JS": false,
+   "t|JW": false,
+   "t|L:F_1": false,
+   "phi_E|JE": false
+  },
+  "cmpCrit": [],
+  "cmpStatic": true
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "app": "ToolboxBME",
+ "version": 1,
+ "title": "New model",
+ "description": "",
+ "params": [
+  {
+   "name": "M",
+   "value": "94",
+   "desc": "body mass"
+  },
+  {
+   "name": "g",
+   "value": "9.81",
+   "desc": "gravitational acceleration"
+  },
+  {
+   "name": "H",
+   "value": "1.80",
+   "desc": "body height"
+  },
+  {
+   "name": "l_u",
+   "value": "0.186*H",
+   "desc": "length of upperarm: shoulder (glenohumeral) → elbow (Winter: 0.186 H)"
+  },
+  {
+   "name": "l_su",
+   "value": "0.436*l_u",
+   "desc": "CoM distance of upperarm from S (Winter: 0.436 × length)"
+  },
+  {
+   "name": "m_u",
+   "value": "0.028*M",
+   "desc": "mass of upperarm (Winter: 0.028 M)"
+  },
+  {
+   "name": "l_f",
+   "value": "0.152*H",
+   "desc": "length of underarm: ankle → metatarsal head II (Winter: 0.152 H)"
+  },
+  {
+   "name": "l_sf",
+   "value": "0.5*l_f",
+   "desc": "CoM distance of underarm from E (Winter: 0.5 × length)"
+  },
+  {
+   "name": "m_f",
+   "value": "0.0145*M",
+   "desc": "mass of underarm (Winter: 0.0145 M)"
+  },
+  {
+   "name": "l_h",
+   "value": "0.108*H",
+   "desc": "length of hand: wrist → knuckle II (Winter) / 3rd metacarpale (de Leva) (Winter: 0.108 H)"
+  },
+  {
+   "name": "l_sh",
+   "value": "0.506*l_h",
+   "desc": "CoM distance of hand from W (Winter: 0.506 × length)"
+  },
+  {
+   "name": "m_h",
+   "value": "0.006*M",
+   "desc": "mass of hand (Winter: 0.006 M)"
+  },
+  {
+   "name": "m_0",
+   "value": "10",
+   "desc": "magnitude of load F_0 (N)"
+  },
+  {
+   "name": "l_bo",
+   "value": "0.04",
+   "desc": ""
+  },
+  {
+   "name": "l_bi",
+   "value": "0.06",
+   "desc": ""
+  },
+  {
+   "name": "PCSA_BB",
+   "value": "8.2e-4",
+   "desc": "PCSA of BB = Biceps brachii (both heads) (Saul et al. 2012, Table 19.2: 8.2 ± 3.4 cm²)"
+  },
+  {
+   "name": "l_bi_offset",
+   "value": "0.02",
+   "desc": ""
+  },
+  {
+   "name": "l_br_o",
+   "value": "0.05",
+   "desc": ""
+  },
+  {
+   "name": "l_br_i",
+   "value": "0.035",
+   "desc": ""
+  },
+  {
+   "name": "PCSA_BR1",
+   "value": "14.4e-4",
+   "desc": "PCSA of BR1 = Brachialis (Saul et al. 2012, Table 19.2: 14.4 ± 5.9 cm²)"
+  },
+  {
+   "name": "rT_u",
+   "value": "0.322*l_u",
+   "desc": "radius of gyration of upperarm about its CoM (Winter: 0.322 × length)"
+  },
+  {
+   "name": "rT_f",
+   "value": "0.303*l_f",
+   "desc": ""
+  },
+  {
+   "name": "rT_h",
+   "value": "0.297*l_h",
+   "desc": ""
+  },
+  {
+   "name": "PCSA_BRR",
+   "value": "3.9e-4",
+   "desc": "PCSA of BRR = Brachioradialis (Saul et al. 2012, Table 19.2: 3.9 ± 1.8 cm²)"
+  }
+ ],
+ "posture": [
+  {
+   "name": "phi_E",
+   "value": "0",
+   "min": "0",
+   "max": "135",
+   "course": "updown",
+   "vel": "0",
+   "acc": "9.7"
+  },
+  {
+   "name": "phi_w",
+   "value": "0",
+   "min": "-45",
+   "max": "90",
+   "course": "none"
+  }
+ ],
+ "settings": {
+  "frame": "isb",
+  "angles": "anatomical",
+  "g": "g",
+  "BW": "M*g",
+  "weights": true,
+  "lang": "de",
+  "redundancy": "stress",
+  "dynamics": "J"
+ },
+ "segments": [
+  {
+   "name": "upperarm",
+   "joint": "S",
+   "parent": "",
+   "angle": "-90",
+   "flexion": "1",
+   "length": "l_u",
+   "mass": "m_u",
+   "l_com": "l_su",
+   "drive": "auto",
+   "weight": false,
+   "x": "0",
+   "y": "0",
+   "anthro": {
+    "table": "winter",
+    "type": "upperarm"
+   },
+   "outline": "upperarm",
+   "outline_mirror": false,
+   "outline_reverse": false,
+   "rho": "rT_u"
+  },
+  {
+   "name": "forearm",
+   "joint": "E",
+   "parent": "upperarm",
+   "angle": "phi_E",
+   "flexion": "1",
+   "length": "l_f",
+   "mass": "m_f",
+   "l_com": "l_sf",
+   "drive": "auto",
+   "weight": true,
+   "anthro": {
+    "table": "winter",
+    "type": "forearm"
+   },
+   "outline": "forearm",
+   "rho": "rT_f"
+  },
+  {
+   "name": "hand",
+   "joint": "W",
+   "parent": "forearm",
+   "angle": "phi_w",
+   "flexion": "1",
+   "length": "l_h",
+   "mass": "m_h",
+   "l_com": "l_sh",
+   "drive": "auto",
+   "weight": true,
+   "anthro": {
+    "table": "winter",
+    "type": "hand"
+   },
+   "outline": "hand",
+   "rho": "rT_h"
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Pbo",
+   "segment": "upperarm",
+   "xi": "0",
+   "eta": "l_bo"
+  },
+  {
+   "name": "Pbi",
+   "segment": "forearm",
+   "xi": "l_bi",
+   "eta": "l_bi_offset"
+  },
+  {
+   "name": "P_br_o",
+   "segment": "upperarm",
+   "xi": "l_br_o",
+   "eta": "0.001"
+  },
+  {
+   "name": "P_br_i",
+   "segment": "forearm",
+   "xi": "l_br_i",
+   "eta": "0"
+  },
+  {
+   "name": "Pbro",
+   "segment": "upperarm",
+   "xi": "0.28",
+   "eta": "0"
+  },
+  {
+   "name": "Pbri",
+   "segment": "forearm",
+   "xi": "0.195",
+   "eta": "0"
+  }
+ ],
+ "muscles": [
+  {
+   "name": "BB",
+   "mode": "landmarks",
+   "origin": "Pbo",
+   "insertion": "Pbi",
+   "active": true,
+   "pcsa": "PCSA_BB",
+   "desc": "biceps brachi",
+   "anthro": {
+    "type": "biceps"
+   }
+  },
+  {
+   "name": "BR1",
+   "mode": "landmarks",
+   "origin": "P_br_o",
+   "insertion": "P_br_i",
+   "active": true,
+   "pcsa": "PCSA_BR1",
+   "desc": "brachialis",
+   "anthro": {
+    "type": "brachialis"
+   }
+  },
+  {
+   "name": "BRR",
+   "mode": "landmarks",
+   "origin": "Pbro",
+   "insertion": "Pbri",
+   "active": true,
+   "pcsa": "PCSA_BRR",
+   "desc": "brachioradialis",
+   "anthro": {
+    "type": "brachioradialis"
+   }
+  }
+ ],
+ "loads": [
+  {
+   "name": "F_0",
+   "Fx": "0",
+   "Fy": "m_0",
+   "segment": "hand",
+   "at": "",
+   "xi": "l_sh",
+   "eta": "0",
+   "kind": "mass",
+   "mass": "m_0",
+   "mode": "held",
+   "dir": "global",
+   "angle": "-90",
+   "k": "1"
+  }
+ ],
+ "motion": {
+  "T": "2",
+  "loop": true,
+  "tfrac": true
+ },
+ "i18n": {
+  "de": {}
+ },
+ "view": {
+  "collapsed": [
+   "posture|phi_1|open",
+   "posture|phi_E|open",
+   "posture|phi_w|open"
+  ],
+  "plots": {
+   "tM|pv:phi_w": true,
+   "t|pv:phi_w": false,
+   "phi_E|JW": false,
+   "phi_E|JS": false,
+   "t|pv:phi_E": true,
+   "tM|pv:phi_E": false,
+   "t|JE": false,
+   "t|JS": false,
+   "t|JW": false,
+   "t|L:F_0": false,
+   "phi_w|BB": true,
+   "phi_w|JS": true,
+   "phi_w|JE": true,
+   "phi_w|BR1": true,
+   "t|BR1": true
+  },
+  "cmpCrit": []
+ }
+}

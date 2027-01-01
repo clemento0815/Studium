@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>BSV3-fits</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="Resources/img/bsa.png">
+
+  <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="Resources/css/style.css">
+
+  <!-- For equations -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <svg display="none" width="0" height="0" version="1.1" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <symbol id="right-arrow" viewBox="0 0 39 10">
+        <path d="M29.507 5.418L.501 5.141l.01-1 29.006.277.038-4 8.956 4.586-9.042 4.414.038-4z" fill-rule="nonzero" />
+      </symbol>
+      <symbol id="left-arrow" viewBox="0 0 39 10">
+        <path d="M9.51 4.227l29.006.277-.01 1-29.005-.277-.038 4L.506 4.641 9.549.227l-.039 4z" fill-rule="nonzero" />
+      </symbol>
+      <symbol id="video" viewBox="0 35 128 56">
+        <rect x="21.694" y="40.412" width="63.593" height="46.781" rx="7.282" ry="10.964" stroke="black"
+          stroke-width="4" fill="none" />
+        <polygon points="106.485,42.605 85.287,56.493 85.287,71.843 106.485,87.924 " stroke="black" stroke-width="4"
+          fill="none" />
+        <polygon points="47.615,51.255 57.216,57.738 66.817,64.221 56.776,69.315 46.736,74.408 47.175,62.832 "
+          stroke="black" stroke-width="4" fill="none" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="PageWrapper">
+    <div class="topnav" id="myTopnav">
+
+      <a href="/" id="BSA_logo" class="FirstLink"><img src="Resources/img/bsa.png" alt="Overview" width="50px" /></a>
+      <a href="Assignment_fits.zip" class="nav-Link">Zipped</a>
+      <a href="Assignment_fits.pdf" class="nav-Link">PDF</a>
+      <a href="https://work.thaslwanter.at/py_intro" class="nav-Link">Py7</a>
+      <a href="https://elearning.fh-ooe.at/mod/url/view.php?id=324755" class="nav-Link">SAPy</a>
+      <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+          <i class="fa fa-bars"></i></a>
+
+    </div>
+    <div class="FlexWrapper">
+      <div class="Background">
+        <h1 class="MainHeader"> Assignment 8: Parameter Fitting</h1>
+
+        <dev class="ruler">
+          <hr>
+        </dev>
+      </div>
+
+      <div class="Contents">
+
+        <div class="ExBackground">
+          <h3> First steps </h3>
+          Make sure that you understand:
+          <ul>
+            <li>how to make a line-fit with <code>sp.stats.linregress</code>
+              and/or with <code>pingouin.linear_regression</code>
+              (<em>Note:</em> You may have to <code>pip install pingouin</code>),</li>
+          </ul>
+        </div>
+
+        <!-- Exercise 2 -->
+        <h2 class="SubHeader">Correlation Coefficients</h2>
+        <figure>
+          <img src="Resources/img/greenhouse-effect.png" alt="greenhouse-effect" />
+          <!-- <figcaption>xxx</figcaption> -->
+        </figure>
+        <div class="ExSpecification">
+          <p>Over the last 100 years, CO2-levels in the air have been rising
+            massively (e.g. <a
+              href="https://home.thaslwanter.at/climate-crisis/quick-infos">https://thaslwanter.at</a>).
+            And while it is obvious that it is also getting hotter, the question
+            is: <em>"How are these two factors are related?"</em>. This is an important question,
+            because we can directly influence our CO2-emissions, but not the
+            global temperature. Using different sources, we have
+            access to a long list of historical data for both of these parameters. For this exercise:</p>
+          <ul>
+            <li>Read in the data files <code>historical_co2.csv</code> and
+              <code>historical_temp.csv</code>. The temperature values are in
+              Farnheit, and give the deviation from the average temperature
+              between 1960-1990. Convert them to Celsius.
+            </li>
+            <li>Plot <code>temperature</code> vs <code>CO2-levels</code> as a
+              function of time.</li>
+            <li>For a <em>suitable</em> time range (what is <em>suitable</em>
+              here?), interpolate the data to a
+              common timeline.</li>
+            <li>Generate a scatter plot of the interpolated
+              data (<code>temperature</code> vs <code>CO2</code>).</li>
+            <li>Determine the <em>correlation coefficient</em> and
+              the <em>coefficient of determination</em> for these data.</li>
+            <li>How do you interpret the values?</li>
+          </ul>
+        </div>
+
+        <!-- Exercise 2 -->
+        <h2 class="SubHeader">Line Fits</h2>
+
+        <div class="ExSpecification">
+
+          <p>The following data have been taken from <a
+              href='https://ourworldindata.org/co2-emissions'>https://ourworldindata.org/co2-emissions</a>.</p>
+          <ul class="simple">
+
+            <li>Take the data from <a
+                href="./data/annual-co-emissions-by-region.csv">annual-co-emissions-by-region.csv</a>,
+              and plot the annual CO2-emissions vs the years.
+              <p>
+
+                <b> Tip: </b> This is a BIG file, with annual data from all countries in the
+                world. Extract e.g. the global data, by using <br>
+                <code>region = df.groupby('Entity')
+                  <br>
+                  world = region.get_group('World')</code>
+                <br>
+                where <code>df</code> is the <code>pd.DataFrame</code> you obtain by reading in
+                the data from the input file. Also get the corresponding data
+                from Austria, and visualize these data vs. time.
+              </p>
+
+            </li>
+
+            <li>Fit a line to the Austrian CO2 emissions from the last 70 years, using
+              <code>np.polyfit</code>. Thereby, choose the values for the first
+              datapoint to be (0/0). (In other words, remove the offsets; this makes
+              the fits numerically more stable.)
+            </li>
+
+            <li>Fit a quadratic curve to the same data, using <code>np.polyfit</code>.</li>
+
+            <li>Plot original data, line, and quadratic curve.</li>
+
+            <li>On a separate plot, plot the <em>residuals</em> for the linear
+              and the quadratic fit. Can you see any difference?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="Footer">
+        <address>
+          Written by Thomas Haslwanter at fh-ooe.at<br>
+          WS 2026/27
+        </address>
+      </div>
+    </div>
+
+  </div>
+  <!-- Script to toggle between adding and removing the "responsive" class to topnav
+    when the user clicks on the icon -->
+  <script src="Resources/js/topnav.js"></script>
+
+</body>
+
+</html>
